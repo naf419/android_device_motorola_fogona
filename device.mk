@@ -144,7 +144,8 @@ PRODUCT_PACKAGES += \
 
 # MotoActions
 PRODUCT_PACKAGES += \
-    MotoActions
+    MotoActions \
+    MotoCommonOverlay
 
 # Overlay
 DEVICE_PACKAGE_OVERLAYS += \
