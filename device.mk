@@ -142,6 +142,10 @@ PRODUCT_PACKAGES += \
     android.hardware.media.c2@1.2.vendor \
     libjsoncpp.vendor
 
+# MotoActions
+PRODUCT_PACKAGES += \
+    MotoActions
+
 # Overlay
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay
