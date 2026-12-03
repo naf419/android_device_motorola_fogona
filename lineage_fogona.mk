@@ -24,5 +24,5 @@ PRODUCT_MANUFACTURER := motorola
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="fogona_g-user 14 U1TFS34M.100-35-14-1-16 8aa5c release-keys" \
-    BuildFingerprint=motorola/fogona_g/msi:14/U1TFS34M.100-35-14-1-16/8aa5c:user/release-keys
+    BuildFingerprint=motorola/fogona_g/msi:14/U1TFS34M.100-35-14-1-16/8aa5c:user/release-keys \
     DeviceProduct=fogona_g
