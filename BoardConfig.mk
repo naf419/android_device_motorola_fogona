@@ -27,11 +27,12 @@ TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/init/fstab.qcom
 TARGET_RECOVERY_UI_MARGIN_HEIGHT := 43
 
 # Security patch level
-BOOT_SECURITY_PATCH := 2023-02-01
+BOOT_SECURITY_PATCH := 2026-05-01
 VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
 
 # Verified Boot
-BOARD_AVB_ROLLBACK_INDEX := 19
+BOARD_AVB_ROLLBACK_INDEX := 26
+BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := 26
 
 # Inherit from the proprietary version
 include vendor/motorola/fogona/BoardConfigVendor.mk
