@@ -16,14 +16,8 @@ prebuilt_etc {
     vendor: true,
 }
 
-sh_binary {
-    name: "init.oem.fingerprint.sh",
-    src: "init.oem.fingerprint.sh",
-    vendor: true,
-}
-
-sh_binary {
-    name: "init.oem.fingerprint2.sh",
-    src: "init.oem.fingerprint2.sh",
-    vendor: true,
+prebuilt_root {
+    name: "init.recovery.qcom.rc",
+    src: "init.recovery.qcom.rc",
+    recovery: true,
 }

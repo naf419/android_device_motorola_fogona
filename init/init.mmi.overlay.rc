@@ -1,34 +1,50 @@
+on post-fs
+    # set aggressive read ahead for dm-0 and dm-1 during boot up
+    write /sys/block/sde/queue/read_ahead_kb 2048
+
+on post-fs-data
+    write /sys/block/dm-7/queue/read_ahead_kb 2048
+    write /sys/block/dm-8/queue/read_ahead_kb 2048
+    write /sys/block/dm-9/queue/read_ahead_kb 2048
+    write /sys/block/dm-10/queue/read_ahead_kb 2048
+    write /sys/block/dm-11/queue/read_ahead_kb 2048
+    write /sys/block/dm-12/queue/read_ahead_kb 2048
+
 on mmi-priority
-    # Only high priority MMI DLKMs loaded here
-    # For instance, sensor_class referenced from several DLKMs
-    # and needs to load first. Touchscreen might need extra time
-    # to perform firmware update if necessary
-    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules mmi_annotate mmi_info mmi_sys_temp mcDrvModule
+   # Only high priority MMI DLKMs loaded here
+   # For instance, sensor_class referenced from several DLKMs
+   # and needs to load first. Touchscreen might need extra time
+   # to perform firmware update if necessary
+   exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules mmi_annotate mmi_info tzlog_dump watchdog_cpu_ctx mmi_sys_temp
 
 on fs
-    # Majority of MMI DLKMs should be in this group
-    insmod /vendor/lib/modules/cci_intf.ko
-    insmod /vendor/lib/modules/himax_v3_mmi_hx83102d.ko
-    insmod /vendor/lib/modules/himax_v3_mmi.ko
-    insmod /vendor/lib/modules/chipone_tddi_mmi.ko
-    insmod /vendor/lib/modules/ili9882_mmi.ko
-    insmod /vendor/lib/modules/focaltech_0flash_mmi.ko
-    insmod /vendor/lib/modules/qpnp_adaptive_charge.ko
-    insmod /vendor/lib/modules/qpnp-power-on-mmi.ko
-
-    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules sensors_class abov_sar_mmi_overlay audio_snd_soc_aw882xx tps61280
+   # Majority of MMI DLKMs should be in this group
+   start vendor.mmi_modules
+   mount_all /vendor/etc/fstab.qcom.zram --early
 
 on early-boot
-    # Goodix fingerprint
-    chown system system /dev/goodix_fp
-    chmod 0664 /dev/goodix_fp
-    mkdir /data/vendor/gf_data 0770 system system
-    mkdir /mnt/vendor/persist/goodix 0770 system system
+   # Goodix fingerprint
+   chown system system /dev/goodix_fp
+   chmod 0664 /dev/goodix_fp
+   chmod 0777 /proc/android_touch/debug
+   mkdir /data/vendor/gf_data 0770 system system
+   mkdir /mnt/vendor/persist/goodix 0770 system system
+   #i2c-dev
+   chown system system /dev/i2c-1
+   chmod 0664 /dev/i2c-1
+   # for ufs HID
+   chown system system /sys/devices/platform/soc/4804000.ufshc/ufshid/trigger
+   chown system system /sys/devices/platform/soc/4804000.ufshc/ufshid/manual_gc
 
 service capsense_reset /system/vendor/bin/capsense_reset
     class core
     user system
     group system input
+    disabled
+
+service vendor.mmi_modules /vendor/bin/init.mmi.modules.sh
+    user root
+    oneshot
     disabled
 
 on property:sys.boot_completed=1
