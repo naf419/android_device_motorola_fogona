@@ -21,9 +21,6 @@ ODM_MANIFEST_B_FILES := $(DEVICE_PATH)/sku/manifest_b.xml
 # Kernel
 TARGET_KERNEL_CONFIG += vendor/ext_config/moto-bengal-fogona.config
 
-# Properties
-TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
-
 # Recovery
 TARGET_RECOVERY_DENSITY := hdpi
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/init/fstab.qcom
