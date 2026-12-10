@@ -6,10 +6,6 @@
 # Inherit from sm6225-5.15-common
 $(call inherit-product, device/motorola/sm6225-5.15-common/common.mk)
 
-# A/B
-AB_OTA_PARTITIONS += \
-    recovery
-
 # Boot animation
 TARGET_SCREEN_HEIGHT := 1600
 TARGET_SCREEN_WIDTH := 720
