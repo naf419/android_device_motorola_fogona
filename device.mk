@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Inherit from sm6225-common
-$(call inherit-product, device/motorola/sm6225-common/common.mk)
+# Inherit from sm6225-5.15-common
+$(call inherit-product, device/motorola/sm6225-5.15-common/common.mk)
 
 # A/B
 AB_OTA_PARTITIONS += \

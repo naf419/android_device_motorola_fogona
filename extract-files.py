@@ -22,7 +22,7 @@ from extract_utils.main import (
 namespace_imports = [
     'hardware/motorola',
     'hardware/qcom-caf/wlan',
-    'vendor/motorola/sm6225-common',
+    'vendor/motorola/sm6225-5.15-common',
     'vendor/qcom/opensource/display',
 ]
 
@@ -57,6 +57,6 @@ module = ExtractUtilsModule(
 
 if __name__ == '__main__':
     utils = ExtractUtils.device_with_common(
-        module, 'sm6225-common', module.vendor
+        module, 'sm6225-5.15-common', module.vendor
     )
     utils.run()

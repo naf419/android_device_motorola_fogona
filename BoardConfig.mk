@@ -3,8 +3,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Inherit from sm6225-common
-include device/motorola/sm6225-common/BoardConfigCommon.mk
+# Inherit from sm6225-5.15-common
+include device/motorola/sm6225-5.15-common/BoardConfigCommon.mk
 
 DEVICE_PATH := device/motorola/fogona
 
