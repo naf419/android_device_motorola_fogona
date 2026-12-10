@@ -1,4 +1,4 @@
-Device tree configuration for Motorola Moto G Play (2021)
+Device tree configuration for Motorola Moto G Play (2024)
 
 
 ```

@@ -6,10 +6,10 @@
 # Inherit from sm6225-common
 include device/motorola/sm6225-common/BoardConfigCommon.mk
 
-DEVICE_PATH := device/motorola/guamna
+DEVICE_PATH := device/motorola/fogona
 
 # Bootloader
-TARGET_BOOTLOADER_BOARD_NAME := guamna
+TARGET_BOOTLOADER_BOARD_NAME := fogona
 
 # Display
 TARGET_SCREEN_DENSITY := 280
@@ -21,7 +21,7 @@ ODM_MANIFEST_F_FILES := $(DEVICE_PATH)/sku/manifest_f.xml
 
 # Kernel
 BOARD_BOOT_HEADER_VERSION := 2
-TARGET_KERNEL_CONFIG += vendor/ext_config/guamna-default.config
+TARGET_KERNEL_CONFIG += vendor/ext_config/fogona-default.config
 
 # Kernel Modules - Audio
 TARGET_MODULE_ALIASES += \
@@ -54,4 +54,4 @@ VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
 BOARD_AVB_ROLLBACK_INDEX := 19
 
 # Inherit from the proprietary version
-include vendor/motorola/guamna/BoardConfigVendor.mk
+include vendor/motorola/fogona/BoardConfigVendor.mk
