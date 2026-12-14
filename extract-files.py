@@ -38,6 +38,8 @@ blob_fixups: blob_fixups_user_type = {
         .binary_regex_replace(b'camera.mot.is.coming.cts', b'vendor.camera.coming.cts'),
     'vendor/lib64/camera/components/com.qti.node.dewarp.so': blob_fixup()
         .replace_needed('libui.so', 'libui-v34.so'),
+    'vendor/etc/resourcemanager_bengal_idp.xml': blob_fixup()
+        .regex_replace('<speaker_protection_enabled>1<', '<speaker_protection_enabled>0<'),
 }  # fmt: skip
 
 extract_fns: extract_fns_user_type = {
